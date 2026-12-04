@@ -26,5 +26,9 @@
   {
     "name": "oidc-discovery",
     "chartDir": "charts/oidc-discovery"
+  },
+  {
+    "name": "greenhouse-plugin-api-example",
+    "chartDir": "charts/greenhouse-plugin-api-example"
   }
 ]

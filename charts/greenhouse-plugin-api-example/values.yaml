@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company and Greenhouse contributors
+# SPDX-License-Identifier: Apache-2.0
+
+global:
+  # -- Support group label (greenhouse.sap/owned-by) set on the PluginPresets and their Plugins.
+  supportGroup: "default"
+
+# -- Label selector for the clusters that get kube-monitoring and Perses. Required.
+clusterSelector:
+  # matchLabels:
+  #   cluster-type: observability
+
+kubeMonitoring:
+  thanosSidecar:
+    # -- Thanos version of the sidecar that runs next to Prometheus.
+    version: v0.41.0
+    # -- Hostname the sidecar of a cluster is reachable at. Greenhouse fills in the cluster name for each cluster.
+    hostname: thanos.${global.greenhouse.clusterName}.example.com
+    # -- Annotation on the LoadBalancer Service of the sidecar that carries the hostname. The DNS controller on the cluster creates the record from it.
+    hostnameAnnotation: external-dns.alpha.kubernetes.io/hostname
+    # -- Additional annotations for the LoadBalancer Service of the sidecar.
+    annotations: {}
+
+thanosGlobal:
+  # -- Name of the cluster that runs the global Thanos Query. Required.
+  clusterName:

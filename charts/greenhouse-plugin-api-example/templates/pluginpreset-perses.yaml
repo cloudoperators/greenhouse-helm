@@ -1,0 +1,36 @@
+{{/*
+SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company and Greenhouse contributors
+SPDX-License-Identifier: Apache-2.0
+*/}}
+
+apiVersion: greenhouse.sap/v1alpha1
+kind: PluginPreset
+metadata:
+  name: perses
+  namespace: {{ .Release.Namespace }}
+  labels:
+    greenhouse.sap/owned-by: {{ .Values.global.supportGroup }}
+  annotations:
+    greenhouse.sap/propagate-labels: greenhouse.sap/owned-by
+spec:
+  clusterSelector:
+    {{- toYaml (required "clusterSelector is required" .Values.clusterSelector) | nindent 4 }}
+  plugin:
+    pluginDefinitionRef:
+      kind: PluginDefinition
+      name: perses
+    releaseName: perses
+    releaseNamespace: kube-monitoring
+    optionValues:
+      - name: perses.serviceMonitor.selfMonitor
+        value: true
+      - name: perses.serviceMonitor.selector.matchLabels
+        value:
+          app.kubernetes.io/name: perses
+      - name: perses.serviceMonitor.labels
+        valueFrom:
+          ref:
+            kind: PluginPreset
+            name: kube-monitoring
+            expression: |
+              ${spec.plugin.optionValues.filter(v, v.name == "kubeMonitoring.prometheus.prometheusSpec.serviceMonitorSelector")[0].value.matchLabels}
