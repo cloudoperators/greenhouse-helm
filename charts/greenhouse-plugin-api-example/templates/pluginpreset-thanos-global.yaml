@@ -1,0 +1,38 @@
+{{/*
+SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company and Greenhouse contributors
+SPDX-License-Identifier: Apache-2.0
+*/}}
+
+apiVersion: greenhouse.sap/v1alpha1
+kind: PluginPreset
+metadata:
+  name: thanos-global
+  namespace: {{ .Release.Namespace }}
+  labels:
+    greenhouse.sap/owned-by: {{ .Values.global.supportGroup }}
+  annotations:
+    greenhouse.sap/propagate-labels: greenhouse.sap/owned-by
+spec:
+  clusterSelector:
+    matchLabels:
+      greenhouse.sap/cluster: {{ required "thanosGlobal.clusterName is required" .Values.thanosGlobal.clusterName }}
+  plugin:
+    pluginDefinitionRef:
+      kind: PluginDefinition
+      name: thanos
+    releaseName: thanos
+    releaseNamespace: kube-monitoring
+    optionValues:
+      - name: thanos.store.enabled
+        value: false
+      - name: thanos.compactor.enabled
+        value: false
+      - name: thanos.query.stores
+        valueFrom:
+          ref:
+            kind: Plugin
+            selector:
+              matchLabels:
+                greenhouse.sap/pluginpreset: kube-monitoring
+            expression: |
+              ${spec.optionValues.filter(v, v.name == "kubeMonitoring.prometheus.thanosServiceExternal.annotations")[0].value[{{ .Values.kubeMonitoring.thanosSidecar.hostnameAnnotation | quote }}] + ":10901"}

@@ -1,0 +1,41 @@
+{{/*
+SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company and Greenhouse contributors
+SPDX-License-Identifier: Apache-2.0
+*/}}
+
+apiVersion: greenhouse.sap/v1alpha1
+kind: PluginPreset
+metadata:
+  name: kube-monitoring
+  namespace: {{ .Release.Namespace }}
+  labels:
+    greenhouse.sap/owned-by: {{ .Values.global.supportGroup }}
+  annotations:
+    greenhouse.sap/propagate-labels: greenhouse.sap/owned-by
+spec:
+  clusterSelector:
+    {{- toYaml (required "clusterSelector is required" .Values.clusterSelector) | nindent 4 }}
+  plugin:
+    pluginDefinitionRef:
+      kind: PluginDefinition
+      name: kube-monitoring
+    releaseName: kube-monitoring
+    releaseNamespace: kube-monitoring
+    optionValues:
+      - name: kubeMonitoring.prometheus.prometheusSpec.serviceMonitorSelector
+        value:
+          matchLabels:
+            plugin: kube-monitoring
+      - name: kubeMonitoring.prometheus.prometheusSpec.externalLabels
+        expression: |
+          cluster: ${global.greenhouse.clusterName}
+      - name: kubeMonitoring.prometheus.prometheusSpec.thanos.version
+        value: {{ .Values.kubeMonitoring.thanosSidecar.version }}
+      - name: kubeMonitoring.prometheus.thanosServiceExternal.enabled
+        value: true
+      - name: kubeMonitoring.prometheus.thanosServiceExternal.annotations
+        expression: |
+          {{ .Values.kubeMonitoring.thanosSidecar.hostnameAnnotation }}: {{ .Values.kubeMonitoring.thanosSidecar.hostname }}
+          {{- range $key, $value := .Values.kubeMonitoring.thanosSidecar.annotations }}
+          {{ $key }}: {{ $value | quote }}
+          {{- end }}
