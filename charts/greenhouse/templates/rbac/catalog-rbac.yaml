@@ -1,4 +1,4 @@
-{{ if .Values.greenhouseCatalogRBACsEnabled }}
+{{ if .Values.enableCatalogRBAC }}
 ---
 apiVersion: v1
 kind: ServiceAccount
