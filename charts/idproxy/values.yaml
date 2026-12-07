@@ -97,7 +97,7 @@ global:
     name: ""
     namespace: ""
   dex:
-    backend: kubernetes
+    backend: postgres
     postgresql:
       postgresqlDatabase: dex
       postgresqlUsername: dex
