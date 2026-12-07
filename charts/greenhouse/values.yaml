@@ -20,7 +20,7 @@ global:
   dex:
     # Dex storage backend. Use "kubernetes" (CRD-based, no external DB) or
     # "postgres" (requires a PostgreSQL instance configured below).
-    backend: kubernetes
+    backend: postgres
     # PostgreSQL connection details — only used when backend is "postgres".
     postgresql:
       postgresqlDatabase: dex
