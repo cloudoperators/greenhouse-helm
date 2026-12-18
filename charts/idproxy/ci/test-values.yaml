@@ -1,7 +1,9 @@
-# SPDX-FileCopyrightText: 2024 SAP SE or an SAP affiliate company and Greenhouse contributors
+# SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company and Greenhouse contributors
 # SPDX-License-Identifier: Apache-2.0
 global:
   dnsDomain: example.com
+  gateway:
+    name: greenhouse-gateway
   dex:
     backend: postgres
     postgresql:
@@ -11,6 +13,9 @@ global:
 
 
 ingress:
+  enabled: true
+
+gateway:
   enabled: true
 
 corsAllowedOrigins:
