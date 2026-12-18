@@ -29,7 +29,7 @@ ingress:
   className: nginx
 
 dashboard:
-  assetServerURL: origin
+  avatarBaseUrl: ""
   # OIDC client ID the dashboard SPA uses against the Greenhouse auth proxy (idproxy/dex).
   authClientId: greenhouse
   # Hostname overrides. Each is a bare host; when unset it is derived from global.dnsDomain
